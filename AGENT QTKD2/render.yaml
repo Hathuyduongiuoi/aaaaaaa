@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: da301-de09-nhom7-web-ai-agent
+    runtime: python
+    plan: free
+    buildCommand: python3 --version
+    startCommand: python3 api/index.py --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DEFAULT_AGENT_MODE
+        value: gemini
+      - key: DEFAULT_GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_API_KEY
+        sync: false
